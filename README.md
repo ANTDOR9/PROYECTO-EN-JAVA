@@ -25,6 +25,29 @@ Los dos componentes nuevos (pantalla de carga y carrusel) vienen de código prop
 el carrusel se pasó de React + TypeScript a JavaScript puro para que el proyecto siga sin
 necesitar compilador web.
 
+## Avance (capturas)
+
+Capturas de la versión actual, tomadas con la cuenta de ejemplo.
+
+| Pantalla de carga (muro 3D) | Ingresar |
+|---|---|
+| ![Pantalla de carga](capturas/01-entrada.png) | ![Ingresar](capturas/02-ingresar.png) |
+| **Elegir perfil** | **Inicio con carrusel 3D** |
+| ![Perfiles](capturas/03-perfiles.png) | ![Inicio](capturas/04-inicio.png) |
+| **Filas de recomendaciones** | **Detalle de un título** |
+| ![Filas](capturas/05-inicio-filas.png) | ![Película](capturas/06-pelicula.png) |
+| **Buscar** | **Mis gustos** |
+| ![Buscar](capturas/07-buscar.png) | ![Gustos](capturas/08-gustos.png) |
+| **Cómo funciona la IA** | **Crear cuenta** |
+| ![IA](capturas/09-ia.png) | ![Registro](capturas/10-registro.png) |
+
+En celular:
+
+<p>
+  <img src="capturas/11-celular-inicio.png" width="260" alt="Inicio en celular">
+  <img src="capturas/12-celular-pelicula.png" width="260" alt="Película en celular">
+</p>
+
 ## Qué hace la IA (sin cambios)
 
 - **Filtrado colaborativo:** busca perfiles con gustos parecidos (por usuarios y por películas).
@@ -53,6 +76,7 @@ Si sale un error de conexión, revisa que el servicio **MySQL84** esté encendid
 - `1-codigo/web`: la página (HTML, CSS, JS, portadas, logo y three.js en `vendor/`).
 - `2-base-de-datos`: tablas y datos de ejemplo para MySQL; `nube-postgres` tiene lo mismo para PostgreSQL.
 - `3-pruebas/resultados`: resultados de las pruebas de la IA.
+- `capturas`: imágenes del avance que se muestran en este README.
 
 ## Créditos
 
