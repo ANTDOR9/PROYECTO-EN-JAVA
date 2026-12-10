@@ -1,0 +1,20 @@
+/* Entrada: muro 3D de portadas detrás del logo, todo en negro y ámbar */
+html, body.entrada { height: 100%; overflow: hidden; background: #000; }
+.posters { position: fixed; inset: 0; z-index: 0; }
+.posters canvas { display: block; width: 100% !important; height: 100% !important; }
+.velo {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, #000000d9 0, #000000a6 38%, #00000040 70%),
+              linear-gradient(#000 0, #0000 22%, #0000 70%, #000 100%);
+}
+.logo-entrada {
+  position: relative; z-index: 2; height: 100%; display: grid; place-content: center; justify-items: center;
+  gap: 18px; padding: 24px; text-align: center;
+}
+.logo-grande { width: min(560px, 82vw); filter: drop-shadow(0 10px 18px #000c); animation: aparece .8s both; }
+.lema { color: var(--suave); font-size: clamp(13px, 1.6vw, 16px); letter-spacing: .18em; text-transform: uppercase; }
+.barra-carga { width: min(320px, 70vw); height: 3px; background: #ffffff1f; overflow: hidden; border-radius: 2px; }
+.barra-carga i { display: block; height: 100%; width: 0; background: var(--c1); transition: width .3s; }
+.estado-carga { font-size: 13px; color: var(--suave); min-height: 1.2em; }
+#entrar { animation: aparece .4s both; }
+@media (prefers-reduced-motion: reduce) { .logo-grande { animation: none; } }

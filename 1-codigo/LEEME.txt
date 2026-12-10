@@ -1,0 +1,18 @@
+CÓDIGO DE STREAMFLIX (versión Noir)
+
+java/            Servidor en Java 17 (sin frameworks) y toda la inteligencia artificial.
+  streamflix/modelo        Datos: Usuario, Perfil, Pelicula, Calificacion...
+  streamflix/dao           Lectura y escritura en MySQL (JDBC con pool de conexiones).
+  streamflix/servicio      Reglas, validaciones, sesiones y aprendizaje continuo.
+  streamflix/controlador   Rutas de la API (/api/...) y archivos de la página.
+  streamflix/ia            Recomendador híbrido: colaborativo, contenido, árbol, factorización...
+  streamflix/util          JSON recursivo.
+web/             La página: HTML, css/, js/, portadas/ (portadas/chicas son las livianas),
+                 img/ (logo e ícono) y vendor/ (three.js para el muro 3D de la entrada).
+  js/entrada.js            Pantalla de carga: muro 3D de portadas (three.js).
+  js/carrusel3d.js         Carrusel 3D con inclinación del inicio.
+configuracion/   conexion.properties: usuario y clave de MySQL; correo.properties: servicio que envía
+                 el código para recuperar la contraseña. Ninguno de los dos se comparte.
+lib/             Conectores de MySQL (en la PC) y de PostgreSQL (versión en internet) para Java.
+
+Para abrir la app: doble clic en iniciar.bat (en la carpeta principal).

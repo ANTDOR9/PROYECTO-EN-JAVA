@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 120" role="img" aria-label="StreamFlix">
+  <rect x="4" y="10" width="100" height="100" rx="16" fill="#f5a524"/>
+  <path d="M40 36 L80 60 L40 84 Z" fill="#0a0a0a"/>
+  <text x="128" y="88" font-family="Manrope, 'Segoe UI', Arial, sans-serif" font-size="78" font-weight="800" letter-spacing="2" fill="#f2f2f2">STREAM<tspan fill="#f5a524">FLIX</tspan></text>
+</svg>

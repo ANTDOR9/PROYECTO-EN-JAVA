@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StreamFlix</title>
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="stylesheet" href="css/entrada.css">
+</head>
+<body class="entrada">
+  <!-- Muro 3D de portadas (three.js) que se desliza detrás del logo mientras carga la app -->
+  <div class="posters" id="posters" aria-hidden="true"></div>
+  <div class="velo" aria-hidden="true"></div>
+  <main class="logo-entrada">
+    <img class="logo-grande" src="img/logo.svg" alt="StreamFlix">
+    <p class="lema">Películas y series recomendadas por inteligencia artificial</p>
+    <div class="barra-carga" id="barra" role="progressbar" aria-label="Cargando portadas" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+    <p class="estado-carga" id="estado">Cargando catálogo…</p>
+    <button class="btn btn-1" id="entrar" hidden>Entrar</button>
+  </main>
+  <script src="vendor/three.min.js"></script>
+  <script src="js/avisos.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/entrada.js"></script>
+</body>
+</html>
