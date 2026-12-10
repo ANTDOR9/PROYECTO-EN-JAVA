@@ -17,7 +17,7 @@ Cuenta de ejemplo: **demo2025** / **Demo2025x**
 | Banner fijo en el inicio | Carrusel 3D con inclinación que muestra las recomendaciones de la IA |
 | Efectos de sonido en botones y avisos | Sin sonidos |
 | Portadas y video desde un servicio en la nube | Todo sale de la carpeta `web`, funciona sin internet |
-| Pósters oficiales de cada título | Portadas propias generadas en estilo Noir (forma geométrica según el género, título y año) |
+| Catálogo en el orden original (IDs 1, 2, 3...) | Mismos pósters reales, pero el catálogo está reordenado: cada título tiene otro ID y otra posición |
 | Paneles planos | Efecto vidrio: menú, paneles y tarjetas translúcidos con desenfoque |
 | Nombres de los usuarios de ejemplo | Nombres nuevos elegidos al azar (personas ficticias) |
 
@@ -59,4 +59,4 @@ Si sale un error de conexión, revisa que el servicio **MySQL84** esté encendid
 - Base del sistema (servidor Java, IA y base de datos): proyecto StreamFlix original de otro estudiante.
 - Pantalla de carga 3D y carrusel 3D: código propio, adaptado.
 - three.js (licencia MIT, ver `1-codigo/web/vendor/three-LICENSE.txt`).
-- Portadas: diseño propio generado para este proyecto. Los títulos de películas y series se usan como datos de ejemplo en un trabajo educativo.
+- Portadas: pertenecen a sus estudios; se usan solo como muestra en un trabajo educativo.
