@@ -22,7 +22,7 @@ import streamflix.util.Json;
  * Prueba el algoritmo con datos reales (MovieLens y anime de MyAnimeList)
  * usando la misma validación cruzada de 5 partes que la app.
  * Guarda los resultados en 3-pruebas/resultados/datos-reales.json, que la página
- * «Cómo funciona la IA» muestra. Se ejecuta con probar-datos-reales.bat.
+ * «Cómo funciona la IA» muestra. Se ejecuta con la clase streamflix.PruebasDatosReales.
  */
 public class PruebasDatosReales {
 
@@ -31,7 +31,7 @@ public class PruebasDatosReales {
         if (ArchivosDatosReales.hayMovieLens()) conjuntos.add(ArchivosDatosReales.movieLens());
         if (ArchivosDatosReales.hayAnime()) conjuntos.add(ArchivosDatosReales.anime());
         if (conjuntos.isEmpty()) {
-            System.out.println("No hay datos reales. Ejecuta primero 3-pruebas/datos-reales/descargar.bat");
+            System.out.println("No hay datos reales. Copia primero los archivos de MovieLens y anime en 3-pruebas/datos-reales");
             return;
         }
         int repeticiones = args.length > 0 ? Integer.parseInt(args[0]) : 1;

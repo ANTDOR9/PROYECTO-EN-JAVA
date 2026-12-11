@@ -113,7 +113,7 @@
           ${conjunto("📦", "Datos de ejemplo", `${mil(d.calificaciones)} calificaciones · ${d.perfiles} perfiles · ${d.peliculas} títulos`, m)}
           ${reales.map(c => conjunto(icono(c.nombre), c.nombre, `${mil(c.calificaciones)} calificaciones · ${mil(c.usuarios)} personas · ${mil(c.titulos)} títulos · ${escapar(c.fuente)}`, c.metodos)).join("")}
         </div>
-        ${reales.length ? "" : '<p class="sub">Para ver MovieLens y anime, ejecuta datos-reales/descargar.bat y luego probar-datos-reales.bat.</p>'}
+        ${reales.length ? "" : '<p class="sub">Para ver MovieLens y anime, ejecuta la clase streamflix.PruebasDatosReales (guarda sus resultados en 3-pruebas/resultados).</p>'}
 
         ${reales.length ? `<h2 class="titulo-seccion" style="--c:var(--c2);margin-top:26px">Así aprende la factorización<small>error en cada vuelta: cuando la prueba deja de bajar, para sola para no «memorizar»</small></h2>
         <div class="rejilla-2">${reales.map(curva).join("")}</div>` : ""}

@@ -18,7 +18,7 @@ import streamflix.modelo.Pelicula;
  * Lee los conjuntos de datos reales que se usan solo para probar el algoritmo:
  *  - MovieLens ml-latest-small (GroupLens, Universidad de Minnesota): películas.
  *  - Anime de MyAnimeList (copia en Hugging Face, licencia Apache 2.0): series y películas de anime.
- * Se descargan con 3-pruebas/datos-reales/descargar.bat; no se incluyen en el proyecto.
+ * Se copian a mano en 3-pruebas/datos-reales; no se incluyen en el proyecto.
  */
 public final class ArchivosDatosReales {
 

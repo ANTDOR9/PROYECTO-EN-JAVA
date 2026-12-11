@@ -10,32 +10,22 @@ import java.nio.file.Path;
 import java.util.Map;
 
 /**
- * Entrega las páginas HTML, CSS, JS, sonidos y portadas de la carpeta web.
- * En la nube, si existe la variable IMAGENES_CLOUDINARY (solo en Render), las portadas y el video
- * se piden a Cloudinary (carpeta streamflix) para no cargar el servidor.
+ * Entrega las páginas HTML, CSS, JS, imágenes y portadas de la carpeta web.
+ * Todo sale del propio servidor: no depende de servicios externos.
  */
 public class ArchivoControlador implements HttpHandler {
 
     private static final Path RAIZ = streamflix.util.Carpeta.ruta("1-codigo", "web");
-    private static final String NUBE = System.getenv("IMAGENES_CLOUDINARY");
     private static final Map<String, String> TIPOS = Map.of(
             "html", "text/html; charset=utf-8", "css", "text/css; charset=utf-8",
             "js", "text/javascript; charset=utf-8", "jpg", "image/jpeg", "png", "image/png",
-            "svg", "image/svg+xml", "ico", "image/x-icon", "mp3", "audio/mpeg", "json", "application/json");
-    private static final Map<String, String> VIDEOS = Map.of("mp4", "video/mp4", "webm", "video/webm");
+            "svg", "image/svg+xml", "ico", "image/x-icon", "json", "application/json");
 
     @Override
     public void handle(HttpExchange ex) throws IOException {
         try {
             String ruta = ex.getRequestURI().getPath();
             if (ruta.equals("/")) ruta = "/entrada.html";
-            String enNube = enCloudinary(ruta);
-            if (enNube != null) {
-                ex.getResponseHeaders().set("Location", enNube);
-                ex.getResponseHeaders().set("Cache-Control", "max-age=86400");
-                ex.sendResponseHeaders(302, -1);
-                return;
-            }
             Path archivo = RAIZ.resolve(ruta.substring(1)).normalize();
             if (!archivo.startsWith(RAIZ) || !Files.isRegularFile(archivo)) {
                 byte[] b = paginaNoEncontrada(ruta).getBytes(StandardCharsets.UTF_8);
@@ -47,25 +37,13 @@ public class ArchivoControlador implements HttpHandler {
             String nombre = archivo.getFileName().toString();
             String ext = nombre.substring(nombre.lastIndexOf('.') + 1).toLowerCase();
             byte[] b = Files.readAllBytes(archivo);
-            ex.getResponseHeaders().set("Content-Type", TIPOS.getOrDefault(ext, VIDEOS.getOrDefault(ext, "application/octet-stream")));
+            ex.getResponseHeaders().set("Content-Type", TIPOS.getOrDefault(ext, "application/octet-stream"));
             ex.getResponseHeaders().set("Cache-Control", ext.equals("jpg") || ext.equals("png") ? "max-age=86400" : "no-cache");
             ex.sendResponseHeaders(200, b.length);
             try (OutputStream o = ex.getResponseBody()) { o.write(b); }
         } finally {
             ex.close();
         }
-    }
-
-    /** Dirección en Cloudinary de una portada o del video; null si se entrega desde el servidor. */
-    private String enCloudinary(String ruta) {
-        if (NUBE == null || NUBE.isBlank() || !ruta.matches("/(portadas|video)/[A-Za-z0-9/_.-]+\\.(jpg|png|mp4|webm)")) return null;
-        if (ruta.startsWith("/video/")) {
-            // entrada-h.mp4 y entrada-h.webm se guardan como entrada-h-mp4 y entrada-h-webm para no pisarse
-            String ext = ruta.substring(ruta.lastIndexOf('.') + 1);
-            String sinExt = ruta.substring(0, ruta.lastIndexOf('.'));
-            return "https://res.cloudinary.com/" + NUBE.trim() + "/video/upload/streamflix" + sinExt + "-" + ext + "." + ext;
-        }
-        return "https://res.cloudinary.com/" + NUBE.trim() + "/image/upload/streamflix" + ruta;
     }
 
     private String paginaNoEncontrada(String ruta) {
