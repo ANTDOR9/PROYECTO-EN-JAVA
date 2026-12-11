@@ -78,9 +78,3 @@ Si sale un error de conexión, revisa que el servicio **MySQL84** esté encendid
 - `3-pruebas/resultados`: resultados de las pruebas de la IA.
 - `capturas`: imágenes del avance que se muestran en este README.
 
-## Créditos
-
-- Base del sistema (servidor Java, IA y base de datos): proyecto StreamFlix original de otro estudiante.
-- Pantalla de carga 3D y carrusel 3D: código propio, adaptado.
-- three.js (licencia MIT, ver `1-codigo/web/vendor/three-LICENSE.txt`).
-- Portadas: pertenecen a sus estudios; se usan solo como muestra en un trabajo educativo.
